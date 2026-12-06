@@ -1,0 +1,230 @@
+.root {
+    -color-bg-canvas: #F8FAFC;
+    -color-bg-surface: #FFFFFF;
+    -color-bg-sidebar: #F1F5F9;
+    -color-bg-subtle: #F1F5F9;
+    -color-border: #E2E8F0;
+    -color-border-strong: #CBD5E1;
+    -color-text-primary: #0F172A;
+    -color-text-secondary: #475569;
+    -color-text-muted: #64748B;
+    -color-primary: #1E40AF;
+    -color-primary-hover: #1D4ED8;
+    -color-primary-soft: #EFF6FF;
+    -fx-font-family: "Segoe UI", "Inter", system-ui, sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -color-bg-canvas;
+}
+
+.app-shell {
+    -fx-background-color: -color-bg-canvas;
+}
+
+.sidebar {
+    -fx-background-color: -color-bg-sidebar;
+    -fx-border-color: transparent -color-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+
+.brand-header {
+    -fx-padding: 0 18 0 20;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.brand-title {
+    -fx-font-size: 17px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-text-primary;
+}
+
+.brand-subtitle,
+.user-role,
+.text-secondary {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.navigation-scroll-pane,
+.navigation-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.navigation-container {
+    -fx-padding: 0 12 20 12;
+    -fx-spacing: 3;
+}
+
+.navigation-group-title {
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-text-muted;
+}
+
+.navigation-button {
+    -fx-alignment: CENTER_LEFT;
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-padding: 9 12 9 14;
+    -fx-text-fill: -color-text-secondary;
+    -fx-cursor: hand;
+}
+
+.navigation-button:hover {
+    -fx-background-color: -color-bg-subtle;
+}
+
+.navigation-button:focused,
+.secondary-button:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2;
+}
+
+.navigation-button-active {
+    -fx-background-color: -color-primary-soft;
+    -fx-border-color: -color-primary transparent -color-primary -color-primary;
+    -fx-border-width: 0 0 0 3;
+    -fx-text-fill: -color-primary;
+    -fx-font-weight: 700;
+}
+
+.top-bar {
+    -fx-padding: 0 24;
+    -fx-background-color: -color-bg-surface;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.screen-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-primary;
+}
+
+.user-summary {
+    -fx-padding: 0 0 0 8;
+}
+
+.user-name {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-primary;
+}
+
+.secondary-button {
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border-strong;
+    -fx-border-radius: 6;
+    -fx-padding: 8 12;
+    -fx-text-fill: -color-text-primary;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -color-bg-subtle;
+}
+
+.workspace-canvas {
+    -fx-padding: 20 24 24 24;
+    -fx-background-color: -color-bg-canvas;
+}
+
+.workspace-content {
+    -fx-alignment: TOP_LEFT;
+    -fx-fill-width: true;
+}
+
+.workspace-empty-state {
+    -fx-padding: 24;
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 8;
+}
+
+.workspace-heading {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-primary;
+}
+
+.login-canvas {
+    -fx-padding: 32;
+    -fx-background-color: -color-bg-canvas;
+}
+
+.login-card {
+    -fx-padding: 28;
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 8;
+}
+
+.login-scroll-pane,
+.login-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.login-brand {
+    -fx-font-size: 24px;
+    -fx-font-weight: 700;
+    -fx-text-fill: -color-text-primary;
+}
+
+.login-subtitle,
+.login-status {
+    -fx-text-fill: -color-text-secondary;
+}
+
+.login-heading {
+    -fx-font-size: 16px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-primary;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: -color-text-secondary;
+}
+
+.text-field,
+.password-field {
+    -fx-background-color: -color-bg-surface;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border-strong;
+    -fx-border-radius: 6;
+    -fx-padding: 9 10;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-width: 2;
+}
+
+.primary-button {
+    -fx-background-color: -color-primary;
+    -fx-background-radius: 6;
+    -fx-padding: 10 14;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover {
+    -fx-background-color: -color-primary-hover;
+}
+
+.primary-button:focused,
+.primary-button:default {
+    -fx-border-color: -color-primary-hover;
+    -fx-border-radius: 6;
+    -fx-border-width: 2;
+}

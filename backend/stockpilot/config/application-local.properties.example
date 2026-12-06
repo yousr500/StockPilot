@@ -1,0 +1,3 @@
+stockpilot.db.url=jdbc:mysql://127.0.0.1:3307/stockpilot?serverTimezone=UTC
+stockpilot.db.username=stockpilot_app
+stockpilot.db.password=replace-with-your-local-password

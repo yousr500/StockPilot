@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/22.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.stockpilot.controller.MainShellController"
+            styleClass="app-shell">
+    <left>
+        <VBox prefWidth="236" minWidth="236" styleClass="sidebar">
+            <VBox prefHeight="56" alignment="CENTER_LEFT" styleClass="brand-header">
+                <Label text="StockPilot" styleClass="brand-title" />
+                <Label text="Inventory workspace" styleClass="brand-subtitle" />
+            </VBox>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="navigation-scroll-pane" VBox.vgrow="ALWAYS">
+                <content>
+                    <VBox fx:id="navigationContainer" styleClass="navigation-container" />
+                </content>
+            </ScrollPane>
+        </VBox>
+    </left>
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" prefHeight="56" styleClass="top-bar">
+            <Label fx:id="screenTitle" text="Dashboard" styleClass="screen-title" HBox.hgrow="ALWAYS" />
+            <ComboBox promptText="All warehouses" prefWidth="180" accessibleText="Select warehouse" />
+            <Button text="Notifications" styleClass="secondary-button" accessibleText="Open notifications" />
+            <VBox spacing="2" styleClass="user-summary">
+                <Label fx:id="userName" text="User" styleClass="user-name" />
+                <Label fx:id="userRole" text="Role" styleClass="user-role" />
+            </VBox>
+            <Button text="Sign out" onAction="#signOut" styleClass="secondary-button" />
+        </HBox>
+    </top>
+    <center>
+        <StackPane styleClass="workspace-canvas">
+            <VBox fx:id="contentPane" spacing="16" styleClass="workspace-content" />
+        </StackPane>
+    </center>
+</BorderPane>
