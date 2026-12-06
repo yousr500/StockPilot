@@ -228,3 +228,26 @@
     -fx-border-radius: 6;
     -fx-border-width: 2;
 }
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-padding: 5 4;
+    -fx-text-fill: -color-primary;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-text-fill: -color-primary-hover;
+}
+
+.link-button:focused,
+.check-box:focused {
+    -fx-border-color: -color-primary;
+    -fx-border-radius: 4;
+    -fx-border-width: 2;
+}
+
+.login-status {
+    -fx-padding: 6 0;
+}

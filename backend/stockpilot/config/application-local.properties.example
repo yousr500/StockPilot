@@ -1,3 +1,8 @@
 stockpilot.db.url=jdbc:mysql://127.0.0.1:3307/stockpilot?serverTimezone=UTC
 stockpilot.db.username=stockpilot_app
 stockpilot.db.password=replace-with-your-local-password
+stockpilot.smtp.host=smtp.gmail.com
+stockpilot.smtp.port=587
+stockpilot.smtp.username=your-email@gmail.com
+stockpilot.smtp.password=use-a-google-app-password
+stockpilot.smtp.sender=your-email@gmail.com

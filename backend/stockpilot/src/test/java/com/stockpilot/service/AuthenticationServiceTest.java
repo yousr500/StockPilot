@@ -20,7 +20,7 @@ class AuthenticationServiceTest {
     @Test
     void authenticatesAnActiveUserAndLoadsItsRolesAndPermissions() {
         PasswordHasher hasher = new PasswordHasher();
-        StoredUser storedUser = new StoredUser(9, "sam", hasher.hash(PASSWORD), "Sam", "Lee", true,
+        StoredUser storedUser = new StoredUser(9, "sam", hasher.hash(PASSWORD), "Sam", "Lee", true,true,
                 Set.of("MANAGER"), Set.of("PRODUCT_VIEW", "WAREHOUSE_VIEW"));
         AuthenticationService service = serviceReturning(storedUser, hasher);
 
@@ -35,7 +35,7 @@ class AuthenticationServiceTest {
     @Test
     void rejectsInactiveAccountsEvenWhenThePasswordMatches() {
         PasswordHasher hasher = new PasswordHasher();
-        StoredUser storedUser = new StoredUser(9, "sam", hasher.hash(PASSWORD), "Sam", "Lee", false,
+        StoredUser storedUser = new StoredUser(9, "sam", hasher.hash(PASSWORD), "Sam", "Lee", false,true,
                 Set.of("MANAGER"), Set.of("PRODUCT_VIEW"));
         AuthenticationService service = serviceReturning(storedUser, hasher);
 
@@ -43,6 +43,16 @@ class AuthenticationServiceTest {
                 () -> service.authenticate("sam", PASSWORD));
 
         assertEquals("Username or password is incorrect.", exception.getMessage());
+    }
+
+    @Test
+    void reportsPendingRegistrationOnlyAfterThePasswordHasBeenVerified(){
+        PasswordHasher hasher=new PasswordHasher();
+        StoredUser storedUser=new StoredUser(10,"pending",hasher.hash(PASSWORD),"Pat","Lee",false,false,Set.of(),Set.of());
+        AuthenticationService service=serviceReturning(storedUser,hasher);
+        assertEquals("Your account is waiting for an administrator to assign your role.",
+                assertThrows(AccountPendingException.class,()->service.authenticate("pending",PASSWORD)).getMessage());
+        assertThrows(AuthenticationException.class,()->service.authenticate("pending","wrong password".toCharArray()));
     }
 
     @Test
@@ -90,6 +100,16 @@ class AuthenticationServiceTest {
             public long createAdministrator(Connection connection, AdministratorRegistration registration,
                                             String passwordHash) throws SQLException {
                 throw new UnsupportedOperationException();
+            }
+
+            @Override
+            public void registerPending(Connection connection,AdministratorRegistration registration,String passwordHash){
+                throw new UnsupportedOperationException();
+            }
+
+            @Override
+            public boolean resetAdministratorPassword(Connection connection,String username,String passwordHash){
+                return false;
             }
         };
         return new AuthenticationService(null, repository, null, hasher);

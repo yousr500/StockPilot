@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
@@ -15,7 +17,7 @@
     <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="login-scroll-pane">
         <content>
             <StackPane>
-                <VBox maxWidth="400" spacing="16" styleClass="login-card">
+                <VBox maxWidth="440" spacing="16" styleClass="login-card">
                     <VBox spacing="5">
                         <Label text="StockPilot" styleClass="login-brand" />
                         <Label text="Inventory management workspace" styleClass="login-subtitle" />
@@ -29,43 +31,77 @@
                         </VBox>
                         <VBox spacing="5">
                             <Label text="Password" styleClass="field-label" />
-                            <PasswordField fx:id="passwordField" onAction="#signIn" accessibleText="Password" />
+                            <StackPane>
+                                <PasswordField fx:id="passwordField" onAction="#signIn" accessibleText="Password" />
+                                <TextField fx:id="visiblePasswordField" onAction="#signIn" accessibleText="Password" />
+                            </StackPane>
+                            <CheckBox fx:id="showSignInPassword" text="Show password" accessibleText="Show password" />
                         </VBox>
                         <Button fx:id="signInButton" text="Sign in" onAction="#signIn" maxWidth="Infinity"
                                 styleClass="primary-button" />
+                        <HBox alignment="CENTER" spacing="16">
+                            <Button fx:id="registerLinkButton" text="Create an account" onAction="#showRegistration" styleClass="link-button" />
+                            <Button fx:id="forgotPasswordButton" text="Forgot password?" onAction="#showRecovery" styleClass="link-button" />
+                        </HBox>
                     </VBox>
                     <VBox fx:id="setupPane" spacing="12">
                         <Label text="Create the first administrator" styleClass="login-heading" />
-                        <VBox spacing="5">
-                            <Label text="First name" styleClass="field-label" />
-                            <TextField fx:id="firstNameField" accessibleText="First name" />
-                        </VBox>
-                        <VBox spacing="5">
-                            <Label text="Last name" styleClass="field-label" />
-                            <TextField fx:id="lastNameField" accessibleText="Last name" />
-                        </VBox>
-                        <VBox spacing="5">
-                            <Label text="Email (optional)" styleClass="field-label" />
-                            <TextField fx:id="emailField" accessibleText="Email address" />
-                        </VBox>
-                        <VBox spacing="5">
-                            <Label text="Username" styleClass="field-label" />
-                            <TextField fx:id="setupUsernameField" accessibleText="Administrator username" />
-                        </VBox>
+                        <VBox spacing="5"><Label text="First name" styleClass="field-label" /><TextField fx:id="firstNameField" accessibleText="First name" /></VBox>
+                        <VBox spacing="5"><Label text="Last name" styleClass="field-label" /><TextField fx:id="lastNameField" accessibleText="Last name" /></VBox>
+                        <VBox spacing="5"><Label text="Email (optional)" styleClass="field-label" /><TextField fx:id="emailField" accessibleText="Email address" /></VBox>
+                        <VBox spacing="5"><Label text="Username" styleClass="field-label" /><TextField fx:id="setupUsernameField" accessibleText="Administrator username" /></VBox>
                         <VBox spacing="5">
                             <Label text="Password (12 to 128 characters)" styleClass="field-label" />
-                            <PasswordField fx:id="setupPasswordField" accessibleText="Administrator password" />
+                            <StackPane><PasswordField fx:id="setupPasswordField" accessibleText="Administrator password" /><TextField fx:id="visibleSetupPasswordField" accessibleText="Administrator password" /></StackPane>
                         </VBox>
                         <VBox spacing="5">
                             <Label text="Confirm password" styleClass="field-label" />
-                            <PasswordField fx:id="confirmPasswordField" onAction="#createAdministrator"
-                                           accessibleText="Confirm password" />
+                            <StackPane><PasswordField fx:id="confirmPasswordField" onAction="#createAdministrator" accessibleText="Confirm password" /><TextField fx:id="visibleConfirmPasswordField" onAction="#createAdministrator" accessibleText="Confirm password" /></StackPane>
+                            <CheckBox fx:id="showSetupPasswords" text="Show passwords" accessibleText="Show administrator passwords" />
                         </VBox>
-                        <Button fx:id="createAdministratorButton" text="Create administrator"
-                                onAction="#createAdministrator" maxWidth="Infinity" styleClass="primary-button" />
+                        <Button fx:id="createAdministratorButton" text="Create administrator" onAction="#createAdministrator" maxWidth="Infinity" styleClass="primary-button" />
                     </VBox>
-                    <Button fx:id="retryConnectionButton" text="Retry database connection"
-                            onAction="#retryConnection" styleClass="secondary-button" />
+                    <VBox fx:id="registrationPane" spacing="12">
+                        <Label text="Create your StockPilot account" styleClass="login-heading" />
+                        <Label text="An administrator must assign your actor role before you can sign in." wrapText="true" styleClass="text-secondary" />
+                        <VBox spacing="5"><Label text="First name" styleClass="field-label" /><TextField fx:id="registrationFirstName" accessibleText="First name" /></VBox>
+                        <VBox spacing="5"><Label text="Last name" styleClass="field-label" /><TextField fx:id="registrationLastName" accessibleText="Last name" /></VBox>
+                        <VBox spacing="5"><Label text="Email" styleClass="field-label" /><TextField fx:id="registrationEmail" accessibleText="Email address" /></VBox>
+                        <VBox spacing="5"><Label text="Username" styleClass="field-label" /><TextField fx:id="registrationUsername" accessibleText="Username" /></VBox>
+                        <VBox spacing="5">
+                            <Label text="Password (12 to 128 characters)" styleClass="field-label" />
+                            <StackPane><PasswordField fx:id="registrationPassword" accessibleText="Password" /><TextField fx:id="visibleRegistrationPassword" accessibleText="Password" /></StackPane>
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label text="Confirm password" styleClass="field-label" />
+                            <StackPane><PasswordField fx:id="registrationConfirmPassword" onAction="#registerAccount" accessibleText="Confirm password" /><TextField fx:id="visibleRegistrationConfirmPassword" onAction="#registerAccount" accessibleText="Confirm password" /></StackPane>
+                            <CheckBox fx:id="showRegistrationPasswords" text="Show passwords" accessibleText="Show registration passwords" />
+                        </VBox>
+                        <Button fx:id="registerButton" text="Create account" onAction="#registerAccount" maxWidth="Infinity" styleClass="primary-button" />
+                        <Button fx:id="registrationBackButton" text="Back to sign in" onAction="#showLogin" styleClass="link-button" />
+                    </VBox>
+                    <VBox fx:id="recoveryPane" spacing="12">
+                        <Label text="Recover your password" styleClass="login-heading" />
+                        <Label text="Enter your username and registered email. If they match, StockPilot will email a recovery code." wrapText="true" styleClass="text-secondary" />
+                        <VBox spacing="5"><Label text="Username" styleClass="field-label" /><TextField fx:id="recoveryUsername" accessibleText="Username" /></VBox>
+                        <VBox spacing="5"><Label text="Registered email" styleClass="field-label" /><TextField fx:id="recoveryEmail" accessibleText="Registered email" /></VBox>
+                        <Button fx:id="sendRecoveryCodeButton" text="Email recovery code" onAction="#sendRecoveryCode" maxWidth="Infinity" styleClass="primary-button" />
+                        <VBox fx:id="resetFieldsPane" spacing="12">
+                            <VBox spacing="5"><Label text="Recovery code" styleClass="field-label" /><TextField fx:id="recoveryCode" accessibleText="Recovery code from email" /></VBox>
+                            <VBox spacing="5">
+                                <Label text="New password (12 to 128 characters)" styleClass="field-label" />
+                                <StackPane><PasswordField fx:id="newPassword" accessibleText="New password" /><TextField fx:id="visibleNewPassword" accessibleText="New password" /></StackPane>
+                            </VBox>
+                            <VBox spacing="5">
+                                <Label text="Confirm new password" styleClass="field-label" />
+                                <StackPane><PasswordField fx:id="confirmNewPassword" onAction="#resetPassword" accessibleText="Confirm new password" /><TextField fx:id="visibleConfirmNewPassword" onAction="#resetPassword" accessibleText="Confirm new password" /></StackPane>
+                                <CheckBox fx:id="showRecoveryPasswords" text="Show passwords" accessibleText="Show recovery passwords" />
+                            </VBox>
+                            <Button fx:id="resetPasswordButton" text="Reset password" onAction="#resetPassword" maxWidth="Infinity" styleClass="primary-button" />
+                        </VBox>
+                        <Button fx:id="recoveryBackButton" text="Back to sign in" onAction="#showLogin" styleClass="link-button" />
+                    </VBox>
+                    <Button fx:id="retryConnectionButton" text="Retry database connection" onAction="#retryConnection" styleClass="secondary-button" />
                 </VBox>
             </StackPane>
         </content>

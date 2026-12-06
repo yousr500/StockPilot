@@ -6,13 +6,20 @@ import com.stockpilot.database.ConnectionProvider;
 import com.stockpilot.database.DatabaseConfig;
 import com.stockpilot.database.DatabaseInitializer;
 import com.stockpilot.database.TransactionManager;
+import com.stockpilot.database.SmtpConfig;
 import com.stockpilot.repository.JdbcUserRepository;
 import com.stockpilot.repository.JdbcReferenceDataRepository;
+import com.stockpilot.repository.JdbcPasswordRecoveryRepository;
+import com.stockpilot.repository.JdbcUserManagementRepository;
 import com.stockpilot.security.PasswordHasher;
 import com.stockpilot.security.SessionContext;
 import com.stockpilot.service.AuthenticationService;
 import com.stockpilot.service.ReferenceDataService;
+import com.stockpilot.service.PasswordRecoveryService;
+import com.stockpilot.service.SmtpEmailSender;
+import com.stockpilot.service.UserManagementService;
 import com.stockpilot.controller.ReferenceDataWorkspace;
+import com.stockpilot.controller.UserManagementWorkspace;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -33,6 +40,8 @@ public class StockPilotApplication extends Application {
     private AuthenticationService authenticationService;
     private SessionContext sessionContext;
     private ReferenceDataService referenceDataService;
+    private UserManagementService userManagementService;
+    private PasswordRecoveryService passwordRecoveryService;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -42,13 +51,18 @@ public class StockPilotApplication extends Application {
             return DriverManager.getConnection(config.url(), config.username(), config.password());
         };
         TransactionManager transactionManager = new TransactionManager(connectionProvider);
-        referenceDataService = new ReferenceDataService(new JdbcReferenceDataRepository(connectionProvider), connectionProvider, transactionManager, sessionContext = new SessionContext());
+        sessionContext = new SessionContext();
+        referenceDataService = new ReferenceDataService(new JdbcReferenceDataRepository(connectionProvider), connectionProvider, transactionManager, sessionContext);
+        userManagementService = new UserManagementService(new JdbcUserManagementRepository(connectionProvider),transactionManager,sessionContext);
+        PasswordHasher passwordHasher=new PasswordHasher();
+        passwordRecoveryService = new PasswordRecoveryService(new JdbcPasswordRecoveryRepository(),connectionProvider,
+                transactionManager,passwordHasher,()->new SmtpEmailSender(SmtpConfig.load()));
         JdbcUserRepository userRepository = new JdbcUserRepository(connectionProvider);
         authenticationService = new AuthenticationService(
                 new DatabaseInitializer(connectionProvider, transactionManager),
                 userRepository,
                 transactionManager,
-                new PasswordHasher());
+                passwordHasher);
 
         primaryStage.setTitle("StockPilot");
         showLogin();
@@ -59,7 +73,7 @@ public class StockPilotApplication extends Application {
         FXMLLoader loader = new FXMLLoader(StockPilotApplication.class.getResource("/fxml/LoginView.fxml"));
         loader.setControllerFactory(type -> {
             if (type == LoginController.class) {
-                return new LoginController(authenticationService, sessionContext, user -> showMainShell());
+                return new LoginController(authenticationService,passwordRecoveryService,sessionContext,user->showMainShell());
             }
             throw new IllegalArgumentException("Unsupported controller: " + type.getName());
         });
@@ -85,7 +99,9 @@ public class StockPilotApplication extends Application {
             case "Warehouses" -> ReferenceDataWorkspace.Area.WAREHOUSES;
             default -> null;
         };
-        return area == null ? null : new ReferenceDataWorkspace(area, referenceDataService, sessionContext).node();
+        if(area!=null)return new ReferenceDataWorkspace(area,referenceDataService,sessionContext).node();
+        if("Users & roles".equals(name))return new UserManagementWorkspace(userManagementService,sessionContext).node();
+        return null;
     }
 
     private void setScene(FXMLLoader loader, double width, double height, double minimumWidth,

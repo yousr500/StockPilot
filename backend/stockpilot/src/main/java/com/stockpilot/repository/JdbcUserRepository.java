@@ -14,7 +14,7 @@ import java.util.TreeSet;
 
 public class JdbcUserRepository implements UserRepository {
     private static final String FIND_BY_USERNAME_SQL = """
-            SELECT u.id, u.username, u.password_hash, u.first_name, u.last_name, u.active,
+            SELECT u.id, u.username, u.password_hash, u.first_name, u.last_name, u.active, u.approved,
                    r.name AS role_name, p.code AS permission_code
             FROM users u
             LEFT JOIN user_roles ur ON ur.user_id = u.id
@@ -45,6 +45,7 @@ public class JdbcUserRepository implements UserRepository {
                 String firstName = results.getString("first_name");
                 String lastName = results.getString("last_name");
                 boolean active = results.getBoolean("active");
+                boolean approved = results.getBoolean("approved");
                 Set<String> roleNames = new TreeSet<>();
                 Set<String> permissionCodes = new TreeSet<>();
                 do {
@@ -58,7 +59,7 @@ public class JdbcUserRepository implements UserRepository {
                     }
                 } while (results.next());
                 return Optional.of(new StoredUser(id, storedUsername, passwordHash, firstName,
-                        lastName, active, Set.copyOf(roleNames), Set.copyOf(permissionCodes)));
+                        lastName, active, approved, Set.copyOf(roleNames), Set.copyOf(permissionCodes)));
             }
         }
     }
@@ -131,5 +132,30 @@ public class JdbcUserRepository implements UserRepository {
             }
         }
         return userId;
+    }
+
+    @Override
+    public void registerPending(Connection connection, AdministratorRegistration registration, String passwordHash)
+            throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("""
+                INSERT INTO users (username,password_hash,first_name,last_name,email,active,approved)
+                VALUES (?,?,?,?,?,FALSE,FALSE)
+                """)) {
+            statement.setString(1,registration.username());
+            statement.setString(2,passwordHash);
+            statement.setString(3,registration.firstName());
+            statement.setString(4,registration.lastName());
+            statement.setString(5,registration.email());
+            statement.executeUpdate();
+        }
+    }
+
+    @Override public boolean resetAdministratorPassword(Connection connection,String username,String passwordHash)throws SQLException{
+        try(PreparedStatement statement=connection.prepareStatement("""
+                UPDATE users u JOIN user_roles ur ON ur.user_id=u.id JOIN roles r ON r.id=ur.role_id
+                SET u.password_hash=? WHERE u.username=? AND u.active=TRUE AND u.approved=TRUE AND r.name='ADMIN'
+                """)){
+            statement.setString(1,passwordHash);statement.setString(2,username);return statement.executeUpdate()==1;
+        }
     }
 }

@@ -9,6 +9,7 @@ public record StoredUser(
         String firstName,
         String lastName,
         boolean active,
+        boolean approved,
         Set<String> roleNames,
         Set<String> permissionCodes) {
 }

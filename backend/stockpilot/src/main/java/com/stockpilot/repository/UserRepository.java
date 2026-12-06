@@ -16,6 +16,11 @@ public interface UserRepository {
     long createAdministrator(Connection connection, AdministratorRegistration registration,
                              String passwordHash) throws SQLException;
 
+    void registerPending(Connection connection, AdministratorRegistration registration,
+                         String passwordHash) throws SQLException;
+
+    boolean resetAdministratorPassword(Connection connection,String username,String passwordHash)throws SQLException;
+
     record AdministratorRegistration(String username, String firstName, String lastName, String email) {
     }
 }
